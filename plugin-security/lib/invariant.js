@@ -1,0 +1,25 @@
+//#region lib/types/invariant.js
+/**
+* Package-owned invariant companion for `@deepseek-ai/dsh-plugin-security`.
+* @module @deepseek-ai/dsh-plugin-security/invariant
+*/
+const PACKAGE_NAME = "@deepseek-ai/dsh-plugin-security";
+/** Cordis companion plugin name. */
+const name = "plugin-security-invariant";
+/** Service required before the companion can reserve package ownership. */
+const inject = ["invariants"];
+/**
+* No runtime invariant: the guard is a stateless listener set over framework
+* lifecycle seams; its only mutable state (one-shot approval grants) is
+* private to the plugin fiber and consumed at the veto site, so no package-
+* owned event or snapshot is independently observable.
+*/
+const install = () => {};
+/**
+* Register this package's invariant companion.
+* @param ctx - Cordis context carrying the invariant service.
+* @returns the installed registration's disposer after setup succeeds.
+*/
+const apply = (ctx) => Promise.resolve(ctx.invariants.register(PACKAGE_NAME, install));
+//#endregion
+export { apply, inject, name };
